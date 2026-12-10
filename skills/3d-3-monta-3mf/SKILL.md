@@ -79,3 +79,7 @@ preenchimento de 15% (100% em cantoneira e peça de carga), sem suporte. O tempo
   impressa** (encaixe, folga, se a peça fica em pé na posição de teste), e peça uma foto.
 - Quando a foto mostrar um defeito, diga se é do modelo, da orientação ou da calibração antes de propor a
   correção. Fio solto embaixo de uma face plana é do modelo, não da calibração.
+
+**Ao terminar:** diga em uma linha o próximo passo. Se a peça impressa mostrar defeito do modelo, é voltar à
+`/3d-2-projeto-imprimivel` para corrigir e depois gerar o 3MF de novo aqui. Se o projeto tiver peças compradas ou
+eletrônica e a `/3d-4-compras-e-circuito` ainda não rodou, ofereça-a.

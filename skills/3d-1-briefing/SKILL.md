@@ -105,4 +105,5 @@ Entregáveis:
 Aprovado em:
 ```
 
-Próximo passo: `3d-2-projeto-imprimivel`, que lê este brief.
+**Ao terminar:** depois que o usuário aprovar o brief, diga em uma linha que o próximo passo é chamar
+`/3d-2-projeto-imprimivel` (na mesma conversa ou com o `brief.md` anexado), que lê este brief.

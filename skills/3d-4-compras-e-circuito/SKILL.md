@@ -91,3 +91,7 @@ O que faltar na lista (capacitor, resistor, diodo, sensor) entra nas etapas de c
   defeito nem anúncio que entregou outra coisa: isso é o roteiro de bancada que mostra.
 - Guarde o script e os documentos na pasta do projeto e anote na memória do projeto as decisões do usuário
   (resistor escolhido, corrente do motor, pinos).
+
+**Ao terminar:** se a verificação pedir mudança física no modelo (espaço para ventoinha ou dissipador, furo para
+conector, caixa maior, passagem de fio), diga em uma linha que o próximo passo é voltar à
+`/3d-2-projeto-imprimivel` com a lista dessas mudanças e depois gerar o 3MF de novo pela `/3d-3-monta-3mf`.
