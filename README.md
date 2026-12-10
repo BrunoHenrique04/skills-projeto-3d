@@ -5,12 +5,13 @@ aprovação antes da próxima.
 
 | Ordem | Skill | Quando usar | O que entrega |
 |---|---|---|---|
-| 1 | `3d-1-briefing` | antes de qualquer modelagem | perguntas (uso pessoal ou produto, medidas, uso real, encaixes x parafusos, nível) e um `brief.md` |
+| 1 | `3d-1-briefing` | antes de qualquer modelagem | perguntas (uso pessoal ou produto, medidas, uso real, material, encaixes x parafusos, nível) e um `brief.md` |
 | 2 | `3d-2-projeto-imprimivel` | com o brief aprovado | modelo paramétrico em CadQuery, checagens de física, montagem e impressão, STEP/STL e lista de peças |
 | 3 | `3d-3-monta-3mf` | quando aprovar o modelo ou quiser uma peça de teste | 3MF com as peças já orientadas nas mesas da impressora e a tabela de configurações |
 | 4 | `3d-4-compras-e-circuito` | se o projeto tiver peças compradas ou eletrônica | lista de compras por etapa de teste e verificação do circuito com roteiro de bancada |
 
-As skills assumem uma **Bambu Lab P1S** (mesa 256 × 256 mm) e PETG. Para outra impressora, troque as medidas da
+As skills assumem uma **Bambu Lab P1S** (mesa 256 × 256 mm). O material é recomendado no briefing (PLA, PETG, ASA,
+PETG-CF ou TPU), mas quem decide é o usuário, e o modelo se adapta à escolha dele. Para outra impressora, troque as medidas da
 mesa nas skills 2 e 3.
 
 ## Como instalar

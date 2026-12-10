@@ -46,7 +46,7 @@ de 45°, chanfro ou furo em gota. Se o suporte for inevitável, diga onde ele fi
 ## 3. Montar as mesas
 
 - Mesa da P1S: 256 × 256 mm. Deixe 5 mm de margem na borda e pelo menos 5 mm entre as peças.
-- Separe as mesas por material e por cor. Na mesma mesa, coloque peças de altura parecida.
+- Separe as mesas por material e por cor. Peça de ASA vai em mesa própria, com a câmara fechada. Na mesma mesa, coloque peças de altura parecida.
 - Dê nome a cada objeto com a peça e o número (`gondola_3`, `bucha_1`).
 - Um arquivo por mesa (`mesa1_estrutura.3mf`), porque a importação coloca tudo numa mesa só.
 
@@ -68,7 +68,7 @@ Studio. Entregue uma tabela:
 | Peça | Material | Camada | Paredes | Preenchimento | Suporte | Orientação | Massa |
 |---|---|---|---|---|---|---|---|
 
-Padrões do projeto: PETG, camada 0,2, paredes conforme a espessura desenhada (2,4 mm = 6 paredes),
+Padrões do projeto: o material de cada peça vem do brief (PETG se não houver), camada 0,2, paredes conforme a espessura desenhada (2,4 mm = 6 paredes),
 preenchimento de 15% (100% em cantoneira e peça de carga), sem suporte. O tempo exato vem do Bambu Studio.
 
 ## 5. Entrega

@@ -7,13 +7,13 @@ description: "Etapa 2 de projeto 3D: projeta peças paramétricas para FDM (CadQ
 
 Vale para qualquer peça: suportes, organizadores, adaptadores, caixas, gabaritos.
 Impressora padrão do Bruno: **Bambu Lab P1S**, bico 0,4 mm, mesa 256 × 256 × 256 mm,
-PETG/ASA para estrutura e TPU 95A (fora do AMS) para contato.
+PETG/ASA para estrutura e TPU 95A (fora do AMS) para contato. O material de cada peça vem do brief (seção 2c).
 
 ## 0. Brief e nível ANTES de começar (economia de tokens)
 
 Esta é a etapa 2 de 4: `3d-1-briefing` → **3d-2-projeto-imprimivel** → `3d-3-monta-3mf` → `3d-4-compras-e-circuito`
 (só com peças compradas ou eletrônica). Leia o `brief.md` do projeto: ele traz uso (pessoal ou produto), nível,
-quantidade, custo alvo, medidas, uso real x teste e a decisão de fixação (encaixes x parafusos). Sem brief
+quantidade, custo alvo, medidas, uso real x teste, o material de cada peça e a decisão de fixação (encaixes x parafusos). Sem brief
 aprovado, rode `3d-1-briefing` antes. Siga a fixação do brief; se a física pedir outra, volte ao usuário com os
 prós e contras antes de mudar.
 
@@ -66,8 +66,8 @@ O usuário precisa conseguir trocar um aparelho (celular, power bank, monitor…
   Use **aletas finas a 45°** (0,8 mm) em trechos curtos e calcule a rigidez (viga em balanço):
   alvo de 15–30 N de aperto. Batentes encostam com folga 0,1 mm, sem pré-carga.
 - Contato com tela só na moldura (aba ≤ moldura − 1 mm). Nada na frente da área ativa.
-- Fator dinâmico 2,5 para transporte. Limites para PETG impresso: 20 MPa no plano das camadas,
-  10 MPa entre camadas e para tensão contínua (fluência). Inserto M3 ~300 N; M4 ~400 N (conservador).
+- Fator dinâmico 2,5 para transporte. Os limites de tensão e temperatura vêm do material da peça (tabela da seção 2c),
+  nunca de um PETG fixo no código. Inserto M3 ~300 N; M4 ~400 N (conservador).
 - **Estabilidade:** calcule o deslocamento do CG que os módulos causam. Massa alta e de um lado só
   tomba o objeto. Com carga em alça/braço, calcule a inclinação ao pendurar.
 - **Modularidade:** use trilho rabo-de-andorinha (pescoço 10, cabeça 16, altura 6, flanco 45°,
@@ -109,6 +109,31 @@ levam **tampa em cima** de cada lábio. Peças que recebem o aparelho (placa VES
 **piso embaixo**. Um único padrão de barra serve para os dois tipos e para módulos futuros. Funções prontas
 no `cad_util`: `segmentos`, `zonas_encaixe`, `corte_encaixe` e `janelas_barra`.
 
+## 2c. Material: limites no código e escolha do usuário
+
+Cada peça tem `material` nos parâmetros (padrão do brief), e a análise lê os limites de uma tabela `MATERIAIS`
+no código. Valores conservadores para cálculo, tirados das fichas técnicas da Bambu Lab; com outra marca, confira a
+ficha dela (TDS) e ajuste:
+
+| Material | HDT 0,45 MPa | Uso contínuo até | Limite no plano das camadas | Entre camadas e carga contínua | Cuidados na P1S |
+|---|---|---|---|---|---|
+| PLA | 57 °C | 45 °C | 20 MPa | 6 MPa (flui sob carga) | tampa aberta ou levantada; fácil |
+| PETG | 69 °C | 60 °C | 20 MPa | 10 MPa | filamento seco; fios em ponte longa |
+| ASA | 100 °C | 90 °C | 20 MPa | 9 MPa | câmara fechada, ambiente ventilado, chanfro e brim em peça acima de 150 mm |
+| PETG-CF | 74 °C | 64 °C | 30 MPa | 11 MPa | bico de aço endurecido, nunca bico 0,2; o P1S costuma vir de fábrica com bico de aço inox |
+| TPU 95A | — | — | não é estrutura | — | bobina externa, seco, até ~3,5 mm³/s |
+
+- **Uso contínuo = HDT − 10 °C.** A análise compara, peça por peça, a temperatura local estimada (perto de LED ou
+  motor, carro ao sol: 70 °C ou mais) com esse limite.
+- Pode haver materiais diferentes no mesmo projeto: ASA perto da fonte de calor, PETG no resto e TPU no contato.
+- **Quando o usuário escolhe um material diferente do recomendado, o modelo é feito nesse material.** Não recuse,
+  não troque por conta própria e não reabra a discussão. Adapte o projeto para o material escolhido e diga o que mudou:
+  paredes mais grossas ou mais paredes, nervuras, barreira de ar ou escudo entre a peça e a fonte de calor, ventilação,
+  menos carga ou ciclo mais curto no calor, chanfro e brim contra empeno, encaixe com mais folga.
+- Se mesmo adaptado alguma regra falhar, entregue o modelo assim mesmo: no relatório a regra aparece como
+  **"RISCO ACEITO PELO USUÁRIO"**, com o que deve acontecer (ex.: "a peça amolece perto de 55 °C") e a menor mudança que
+  resolveria.
+
 ## 3. Regras de impressão FDM (P1S)
 
 - Escolha a orientação de cada peça junto com a geometria. A tensão principal deve ficar no plano
@@ -145,7 +170,8 @@ no `cad_util`: `segmentos`, `zonas_encaixe`, `corte_encaixe` e `janelas_barra`.
 2. STL com **malha fechada** (trimesh `is_watertight`).
 3. `imprimibilidade.py`: nenhuma ilha. "VER" só pode ser ponte conhecida, e você explica.
 4. Regras geométricas do projeto como asserções (ex.: "garra termina antes da zona do pé").
-5. Análise conceitual em tabela: caso, item, valor, limite, FS e status.
+5. Análise conceitual em tabela: caso, item, material, valor, limite, FS e status. Inclui a temperatura de cada peça
+   contra o uso contínuo do material dela.
 6. **Caminho de montagem (varredura)**, como regra no relatório: mova cada peça removível pelo
    trajeto de entrada e saída (fim do curso e recuo) e cheque a colisão com tudo que já está montado.
    Teste também o assentamento: puxar 3 mm colide (prende), subir o curso e recuar não colide

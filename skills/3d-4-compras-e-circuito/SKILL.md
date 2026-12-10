@@ -55,7 +55,7 @@ ATENÇÃO ou FALHA em cada item. Confira:
 - **Corrente com tolerância:** driver com resistor de medição tem ±10%. Exemplo: um módulo de driver de LED com
   resistor de 0,15 Ω entrega até 733 mA, acima dos 700 mA máximos do LED; o resistor de 0,20 Ω (500 mA) resolve.
 - **Calor:** dissipador de LED ou driver. Rθ ≈ 1/(h · área), com h de 5 a 10 W/m²K numa caixa fechada. Calcule a
-  temperatura contínua e a subida por ciclo, e compare com o limite do plástico em volta (PETG: até uns 60 °C).
+  temperatura contínua e a subida por ciclo, e compare com o uso contínuo do material em volta (tabela de materiais da etapa 2; PETG: uns 60 °C).
   Exemplo: uma barra de alumínio de 136 × 24 × 3 mm recebendo 5,5 W de calor passaria de 100 °C ligada direto;
   a solução foi limitar o tempo ligado, pôr um sensor de temperatura e prever uma ventoinha.
 - **Estado ao ligar e ao gravar o programa:** os pinos do microcontrolador ficam soltos. Toda saída perigosa (luz

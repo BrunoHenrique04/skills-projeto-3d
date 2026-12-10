@@ -1,6 +1,6 @@
 ---
 name: "3d-1-briefing"
-description: "Etapa 1 de projeto 3D imprimível: perguntas antes de modelar (uso pessoal ou produto, medidas, uso real, encaixes x parafusos, nível) e um brief aprovado."
+description: "Etapa 1 de projeto 3D imprimível: perguntas antes de modelar (uso pessoal ou produto, medidas, uso real, material, encaixes x parafusos, nível) e um brief aprovado."
 ---
 
 # Briefing de projeto 3D (etapa 1 de 4)
@@ -45,9 +45,10 @@ tudo, até o nível do projeto. Se for produto, pergunte também a quantidade (e
    em pé na mesa, e o objeto dentro dele tombou para fora.
 4. Cargas e movimento: peso, se gira ou balança, transporte, esbarrões.
 5. Quem monta, quantas vezes desmonta, se o cliente final mexe.
-6. Ambiente: sol, carro, calor de LED ou motor, umidade.
+6. Ambiente: sol, carro, calor de LED ou motor, umidade. Decide o material (seção 3b).
 7. Tem eletrônica? Se tiver, a etapa 4 entra no plano.
-8. Impressora e material. Padrão: Bambu Lab P1S, mesa 256 mm, PETG; TPU fora do AMS.
+8. Impressora, bico e filamentos que o usuário já tem. Padrão: Bambu Lab P1S, mesa 256 mm, bico 0,4; TPU fora do AMS.
+   O material é decidido na seção 3b.
 9. Custo alvo e prazo.
 10. Entregáveis. Padrão: 3MF para imprimir, STEP e STL guardados, página 3D só no nível G. Sem vídeo nem render
     demorado.
@@ -70,6 +71,27 @@ Recomendação padrão:
 - Produto: meio-termo, com peças compradas padronizadas e fáceis de repor.
 - Snap-fit de PETG aguenta poucas montagens. Para o que sai sempre, prefira trilho com trava ou 1 parafuso
   com porca embutida.
+
+## 3b. Material: recomende, e o usuário decide
+
+Pergunte o que decide o material, com padrão: temperatura máxima perto da peça (sol, carro, LED, motor), se fica
+ao ar livre, se carrega peso o tempo todo, se precisa ser flexível ou ter pegada, se encosta em alimento ou produto
+químico, a aparência desejada e quais filamentos o usuário tem. Depois recomende **um material por peça**, com o motivo
+e o risco das alternativas.
+
+| Situação | Recomendado | Por quê |
+|---|---|---|
+| Interno, até uns 45 °C, pouca carga, menor custo | PLA | fácil e rígido, mas amolece perto de 55 °C e deforma com carga contínua |
+| Uso geral, até uns 60 °C, carga moderada | PETG | padrão; mais tenaz que PLA, solta fios se o filamento estiver úmido |
+| Sol, ar livre, ou 60 a 90 °C (perto de LED, motor, dentro de carro) | ASA | aguenta calor e UV; precisa de impressora fechada e ventilação do ambiente; encolhe em peça grande |
+| Peça longa que não pode fletir, até uns 64 °C | PETG-CF | mais rígido; exige bico de aço endurecido |
+| Contato, amortecimento, pegada, peça que dobra | TPU 95A | flexível; não serve como estrutura; imprime devagar |
+
+- Contato com alimento: nenhuma peça FDM é segura de verdade (sobram frestas entre as camadas). Avise e evite, ou
+  limite a contato rápido e seco.
+- **O usuário sempre pode ir contra a recomendação.** Diga o risco em uma frase e siga a escolha dele, sem insistir
+  nem perguntar de novo. No brief, anote "escolhido pelo usuário: X (recomendado: Y, motivo)". A etapa 2 adapta o
+  modelo ao material escolhido.
 
 ## 4. Nível do projeto
 
@@ -98,7 +120,9 @@ Teste do usuário: em que posição vai testar
 Fixação: encaixes | meio-termo | compradas (motivo)
 Peças compradas permitidas:
 Eletrônica: não | sim (etapa 4)
-Impressora e material:
+Impressora e bico:
+Material por peça: X (recomendado: Y; escolha do usuário: sim | não)
+Temperatura máxima perto da peça:
 Custo alvo: protótipo R$ ... / unidade no lote R$ ...
 Prazo:
 Entregáveis:
