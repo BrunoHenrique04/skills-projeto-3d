@@ -44,6 +44,10 @@ Regra geral dele: **skill enxuta**, sem gastar tokens à toa e **sem questionár
 - [ ] Tirar a dependência do artefato-modelo da página 3D (só abre na conta do Bruno): levar o kit (`cad_util`, `pecas_kit`,
   `imprimibilidade`, `render_kit`, `desenhos_kit`) e a página (`index.html` + three.js) para dentro da skill, para o irmão usar.
 - [ ] Tabela de impressoras (mesa) mantendo a P1S como padrão.
+- [ ] **Roteiro de teste físico de carga** gerado da análise (hoje só a skill 4 tem roteiro de bancada, e só do circuito): para cada
+  item da tabela de análise, um teste real com peso conhecido. Ex.: pendurar 2,5 × a carga na alça/gôndola (moedas ou saco de areia),
+  girar com todas as cargas de um lado só, empurrar o topo para ver quando tomba, deixar 24 h carregado e medir se cedeu (fluência).
+- [ ] Alça de transporte: se o objeto for carregado, prever pega e calcular com o peso total × 2,5 (hoje só há alças internas, como a da gôndola).
 
 ## Formas artísticas (adiado)
 - [ ] Fluxo híbrido: orgânico simples em código (SDF/manifold3d); escultura por malha externa (esculpida ou IA imagem→3D, ex.: Tripo,
